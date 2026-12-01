@@ -1,0 +1,180 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Service is already configured",
+            "cannot_connect": "Failed to connect",
+            "invalid_auth": "Invalid authentication",
+            "invalid_pin": "The provided PIN is invalid. It must be a 4-10 digit number.",
+            "invalid_vedo_auth": "The provided VEDO PIN is incorrect or VEDO alarm is not enabled on this device.",
+            "invalid_vedo_pin": "The provided VEDO PIN is invalid. It must be a 4-10 digit number.",
+            "unknown": "Unexpected error"
+        },
+        "error": {
+            "cannot_connect": "Failed to connect",
+            "invalid_auth": "Invalid authentication",
+            "invalid_pin": "The provided PIN is invalid. It must be a 4-10 digit number.",
+            "invalid_vedo_auth": "The provided VEDO PIN is incorrect or VEDO alarm is not enabled on this device.",
+            "invalid_vedo_pin": "The provided VEDO PIN is invalid. It must be a 4-10 digit number.",
+            "unknown": "Unexpected error"
+        },
+        "flow_title": "{host}",
+        "step": {
+            "hub": {
+                "data": {
+                    "hub_serial": "Hub serial number",
+                    "password": "Password",
+                    "port": "Port",
+                    "username": "Username"
+                },
+                "data_description": {
+                    "hub_serial": "The serial number of your Comelit Hub.",
+                    "password": "The password of your Comelit Hub user.",
+                    "port": "The MQTT port of your Comelit Hub.",
+                    "username": "The username of your Comelit Hub user."
+                },
+                "description": "Enter the connection details of the Comelit Hub at {host}."
+            },
+            "reauth_confirm": {
+                "data": {
+                    "password": "Password",
+                    "pin": "PIN code",
+                    "username": "Username",
+                    "vedo_pin": "VEDO alarm PIN (optional)"
+                },
+                "data_description": {
+                    "password": "The password of your Comelit Hub user.",
+                    "pin": "The PIN of your Comelit device.",
+                    "username": "The username of your Comelit Hub user.",
+                    "vedo_pin": "Optional PIN for VEDO alarm system on Serial Bridge devices. Leave empty if you don't have VEDO alarm enabled."
+                }
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "Host",
+                    "hub_serial": "Hub serial number",
+                    "password": "Password",
+                    "pin": "PIN code",
+                    "port": "Port",
+                    "username": "Username",
+                    "vedo_pin": "VEDO alarm PIN (optional)"
+                },
+                "data_description": {
+                    "host": "The hostname or IP address of your Comelit device.",
+                    "hub_serial": "The serial number of your Comelit Hub.",
+                    "password": "The password of your Comelit Hub user.",
+                    "pin": "The PIN of your Comelit device.",
+                    "port": "The port of your Comelit device.",
+                    "username": "The username of your Comelit Hub user.",
+                    "vedo_pin": "Optional PIN for VEDO alarm system on Serial Bridge devices. Leave empty if you don't have VEDO alarm enabled."
+                }
+            },
+            "user": {
+                "data": {
+                    "host": "Host",
+                    "pin": "PIN code",
+                    "port": "Port",
+                    "type": "Device type",
+                    "vedo_pin": "VEDO alarm PIN (optional)"
+                },
+                "data_description": {
+                    "host": "The hostname or IP address of your Comelit device.",
+                    "pin": "The PIN of your Comelit device.",
+                    "port": "The port of your Comelit device.",
+                    "type": "The type of your Comelit device.",
+                    "vedo_pin": "Optional PIN for VEDO alarm system on Serial Bridge devices. Leave empty if you don't have VEDO alarm enabled."
+                }
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "anomaly": {
+                "name": "Anomaly"
+            },
+            "faulty": {
+                "name": "Faulty"
+            }
+        },
+        "climate": {
+            "thermostat": {
+                "state_attributes": {
+                    "preset_mode": {
+                        "state": {
+                            "automatic": "Auto",
+                            "manual": "Manual"
+                        }
+                    }
+                }
+            }
+        },
+        "humidifier": {
+            "dehumidifier": {
+                "name": "Dehumidifier"
+            },
+            "humidifier": {
+                "name": "Humidifier"
+            }
+        },
+        "sensor": {
+            "zone_status": {
+                "state": {
+                    "alarm": "Alarm",
+                    "armed": "Armed",
+                    "excluded": "Excluded",
+                    "faulty": "Faulty",
+                    "inhibited": "Inhibited",
+                    "isolated": "Isolated",
+                    "open": "Open",
+                    "rest": "Rest",
+                    "sabotated": "Sabotated"
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "cannot_authenticate": {
+            "message": "Error authenticating"
+        },
+        "cannot_connect": {
+            "message": "Error connecting: {error}"
+        },
+        "cannot_retrieve_data": {
+            "message": "Error retrieving data: {error}"
+        },
+        "device_storage_failure": {
+            "message": "Device SD card read failure. The card may be corrupted or failing; replacement is recommended."
+        },
+        "humidity_while_off": {
+            "message": "Cannot change humidity while off"
+        },
+        "update_failed": {
+            "message": "Failed to update data: {error}"
+        }
+    },
+    "options": {
+        "abort": {
+            "no_covers": "This bridge has no covers to configure."
+        },
+        "step": {
+            "cover_settings": {
+                "data": {
+                    "travel_time": "Travel time"
+                },
+                "data_description": {
+                    "travel_time": "Time, in seconds, for the cover to fully open or close. Use a lower value for windows and a higher value for door-height shutters."
+                },
+                "description": "Configure the estimated full travel time for {entity_id}.",
+                "title": "Cover travel time"
+            },
+            "init": {
+                "data": {
+                    "entity_id": "Cover"
+                },
+                "data_description": {
+                    "entity_id": "The cover to configure the travel time for."
+                },
+                "title": "Select cover"
+            }
+        }
+    }
+}

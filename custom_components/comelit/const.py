@@ -1,0 +1,35 @@
+"""Comelit constants."""
+
+import logging
+
+from aiocomelit.api import (
+    ComelitDeviceObject,
+    ComelitVedoAreaObject,
+    ComelitVedoZoneObject,
+)
+from aiocomelit.const import BRIDGE, HUB, VEDO
+
+LOGGER = logging.getLogger(__package__)
+
+type ObjectClassType = (
+    ComelitDeviceObject | ComelitVedoAreaObject | ComelitVedoZoneObject
+)
+
+
+DOMAIN = "comelit"
+DEFAULT_PORT = 80
+DEVICE_TYPE_LIST = [BRIDGE, VEDO, HUB]
+CONF_VEDO_PIN = "vedo_pin"
+CONF_HUB_SERIAL = "hub_serial"
+
+SCAN_INTERVAL = 5
+
+CONF_TRAVEL_TIME = "travel_time"
+DEFAULT_COVER_TRAVEL_TIME = 25
+MIN_COVER_TRAVEL_TIME = 1
+MAX_COVER_TRAVEL_TIME = 120
+
+PRESET_MODE_AUTO = "automatic"
+PRESET_MODE_MANUAL = "manual"
+
+PRESET_MODE_AUTO_TARGET_TEMP = 20
