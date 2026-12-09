@@ -133,6 +133,8 @@ class ComelitClimateEntity(ComelitBridgeBaseEntity, ClimateEntity):
     ) -> None:
         """Init light entity."""
         super().__init__(coordinator, device, config_entry_entry_id)
+        if not device.additional_val.get("supports_cooling", True):
+            self._attr_hvac_modes = [HVACMode.HEAT, HVACMode.OFF]
         self._update_attributes()
 
     def _update_attributes(self) -> None:
@@ -159,6 +161,7 @@ class ComelitClimateEntity(ComelitBridgeBaseEntity, ClimateEntity):
             self._attr_hvac_mode = API_STATUS[_mode]["hvac_mode"]
 
         self._attr_native_target_temperature = values[4] / 10
+        self._attr_current_humidity = device.additional_val.get("humidity")
 
     @callback
     @override

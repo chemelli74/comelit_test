@@ -51,6 +51,7 @@ HUB_PLATFORMS = [
     Platform.CLIMATE,
     Platform.COVER,
     Platform.LIGHT,
+    Platform.SCENE,
     Platform.SWITCH,
 ]
 

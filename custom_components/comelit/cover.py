@@ -3,7 +3,7 @@
 from datetime import datetime
 from typing import Any, cast, override
 
-from aiocomelit import ComelitDeviceObject
+from aiocomelit import ComelitDeviceObject, ComelitHubApi
 from aiocomelit.const import COVER, STATE_COVER, STATE_OFF, STATE_ON
 
 from homeassistant.components.cover import (
@@ -41,7 +41,11 @@ async def async_setup_entry(
     def _add_new_entities(new_devices: list[ObjectClassType], dev_type: str) -> None:
         """Add entities for new monitors."""
         entities = [
-            ComelitCoverEntity(coordinator, device, config_entry.entry_id)
+            (
+                ComelitHubCoverEntity
+                if "position" in device.additional_val
+                else ComelitCoverEntity
+            )(coordinator, device, config_entry.entry_id)
             for device in coordinator.data[dev_type].values()
             if device in new_devices
         ]
@@ -284,3 +288,21 @@ class ComelitCoverEntity(ComelitBridgeBaseEntity, RestoreEntity, CoverEntity):
                 self._position = 100
 
             self._update_cover_position()
+
+
+class ComelitHubCoverEntity(ComelitCoverEntity):
+    """Cover device reporting its own position."""
+
+    @override
+    def _update_cover_position(self) -> None:
+        """Update the cover position reported by the device."""
+        device = self.coordinator.data[COVER][self._device.index]
+        self._attr_current_cover_position = device.additional_val["position"]
+
+    @bridge_api_call
+    @override
+    async def async_set_cover_position(self, **kwargs: Any) -> None:
+        """Move the cover to a specific position."""
+        await cast(ComelitHubApi, self.coordinator.api).set_cover_position(
+            self._device.index, kwargs[CoverServiceArgument.POSITION]
+        )
